@@ -4,7 +4,7 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 
-data/
+/data/
 raw_data/
 processed_data/
 checkpoints*/
