@@ -1,0 +1,16 @@
+motor:
+  - {source: e2_1, target: e2_2, train_trials: 48, validation_trials: 11, source_bins: 566, test_trials: 110, test_bins: 1108}
+  - {source: e3_1, target: e3_2, train_trials: 82, validation_trials: 20, source_bins: 1002, test_trials: 108, test_bins: 1046}
+  - {source: e3_1, target: e3_3, train_trials: 82, validation_trials: 20, source_bins: 1002, test_trials: 114, test_bins: 1133}
+  - {source: e3_1, target: e3_4, train_trials: 82, validation_trials: 20, source_bins: 1002, test_trials: 50, test_bins: 506}
+  - {source: e4_1, target: e4_2, train_trials: 79, validation_trials: 19, source_bins: 866, test_trials: 109, test_bins: 872}
+  - {source: e4_1, target: e4_3, train_trials: 79, validation_trials: 19, source_bins: 866, test_trials: 84, test_bins: 628}
+  - {source: e5_1, target: e5_2, train_trials: 72, validation_trials: 17, source_bins: 779, test_trials: 94, test_bins: 849}
+
+classification:
+  - {task: emotion, recording: Monkey C, protocol: cross_day, train_trials: 540, validation_trials: 60, test_trials: 300}
+  - {task: emotion, recording: Monkey K, protocol: cross_day, train_trials: 540, validation_trials: 59, test_trials: 300}
+  - {task: visual, recording: Mouse 1, protocol: within_day, train_trials: 560, validation_trials: 80, test_trials: 160}
+  - {task: visual, recording: Mouse 2, protocol: within_day, train_trials: 560, validation_trials: 80, test_trials: 160}
+  - {task: recognition, recording: Human 1, protocol: cross_session, train_trials: 36, validation_trials: 4, test_trials: 40}
+  - {task: recognition, recording: Human 2, protocol: cross_session, train_trials: 35, validation_trials: 4, test_trials: 40}

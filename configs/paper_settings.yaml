@@ -1,0 +1,87 @@
+seeds: [42, 43, 44, 45, 46, 47, 48, 49]
+
+common:
+  bands: [delta, theta, alpha, beta, low_gamma, high_gamma]
+  num_blocks_per_band: 1
+  use_dynamic_gate: false
+  uniform_fusion: false
+  shared_encoder: true
+  weight_decay: 0.001
+
+motor:
+  recording: Monkey C
+  representation: harmonic
+  channels: 96
+  hidden_dim: 16
+  dropout: 0.4
+  batch_size: 64
+  epochs: 100
+  optimizer: Adam
+  learning_rate: 0.001
+  loss: MSE
+  patience: 15
+  segment_ms: 100
+
+emotion:
+  recordings: [Monkey C, Monkey K]
+  representation: harmonic
+  channels: 128
+  hidden_dim: 32
+  dropout: 0.4
+  batch_size: 32
+  epochs: 50
+  optimizer: Adam
+  learning_rate: 0.005
+  loss: cross_entropy
+  label_smoothing: 0.1
+  patience: 15
+  task: emotion2
+
+visual:
+  representation: harmonic
+  channels: 90
+  hidden_dim: 64
+  batch_size: 8
+  epochs: 90
+  optimizer: Adam
+  loss: cross_entropy
+  label_smoothing: 0.01
+  patience: 15
+  recordings:
+    Mouse 1:
+      session: 20201007_probeA
+      dropout: 0.2
+      learning_rate: 0.0005
+    Mouse 2:
+      session: 20201008_probeA
+      dropout: 0.6
+      learning_rate: 0.0002
+
+recognition:
+  representation: harmonic
+  channels: 80
+  hidden_dim: 16
+  dropout: 0.6
+  batch_size: 16
+  epochs: 100
+  optimizer: AdamW
+  learning_rate: 0.0003
+  loss: cross_entropy
+  label_smoothing: 0.05
+  patience: 15
+  segment_seconds: 1.0
+  stride_seconds: 0.5
+  train_mode: random
+  vote_method: mean_prob
+  alignment: full_trial
+  recordings:
+    Human 1:
+      subject: sub-CS51
+      train_session: sub-CS51_ses-P51CSR2
+      test_session: sub-CS51_ses-P51CSR1
+      samples_per_trial: 2
+    Human 2:
+      subject: sub-CS57
+      train_session: sub-CS57_ses-P57CSR1
+      test_session: sub-CS57_ses-P57CSR2
+      samples_per_trial: 4

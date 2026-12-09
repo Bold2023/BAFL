@@ -1,0 +1,5 @@
+-r requirements.txt
+nvidia-ml-py>=12.0
+
+# Lyngor and the Lynxi runtime are supplied by the hardware vendor and must
+# match the installed compiler/runtime stack.

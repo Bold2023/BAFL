@@ -1,0 +1,7 @@
+numpy>=1.24
+scipy>=1.10
+torch>=2.1
+einops>=0.7
+h5py>=3.9
+pynwb>=2.5
+tqdm>=4.66
